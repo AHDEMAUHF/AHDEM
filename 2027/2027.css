@@ -1,0 +1,9 @@
+/* AHDEM 2027 sayfası */
+.k27{background:#1B5257;}
+.k27 header.nav{background:#fff;border-bottom-color:#C5DCDD;}
+.k27 .nav-links a.btn{color:#fff;background:#16808A;border-color:#16808A;}
+.k27 .nav-links a.btn:hover{background:#0C4F57;border-color:#0C4F57;}
+.k27 footer.site{background:#0C4F57;}
+.k27 footer.site .foot-brand p,.k27 footer.site .foot-col span,.k27 footer.site .foot-col .adres,.k27 footer.site .foot-col p{color:#C9DEDF;}
+.afis h1{margin:0;line-height:0;}
+.afis img{display:block;width:100%;height:auto;}
