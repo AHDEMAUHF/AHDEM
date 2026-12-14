@@ -3,8 +3,6 @@
 # ahdem.online/<dosya-adi> adresinden herkes erişir.
 
 # Proje belgeleri (duyurulmamış tarih, telefon, DNS, Supabase bilgisi içerir)
-CLAUDE.md
-AGENTS.md
 CIKARILAN-HTML-NOTLARI.md
 PROJE-DEVIR-NOTU.md
 
@@ -32,5 +30,4 @@ logo-konferans.png
 supabase-kurulum.sql
 
 supabase-blog.sql
-.claude/
 supabase-editor.sql
