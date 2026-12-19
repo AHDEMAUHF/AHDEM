@@ -679,10 +679,8 @@
     text-transform:uppercase;font-weight:600;color:var(--ink);background:var(--gold-soft);
     padding:6px 11px 6px 22px;border-radius:2px;white-space:nowrap;}
   .oc-etiket::before{content:"";position:absolute;left:10px;top:50%;width:6px;height:6px;
-    margin-top:-3px;border-radius:50%;background:var(--gold);animation:oc-nabiz 1.8s ease-out infinite;}
+    margin-top:-3px;border-radius:50%;background:var(--gold);}
   .oc-etiket[hidden]{display:none;}
-  @keyframes oc-nabiz{0%{box-shadow:0 0 0 0 rgba(184,134,47,.7);}
-    100%{box-shadow:0 0 0 8px rgba(184,134,47,0);}}
   .oc-ic{position:relative;min-width:0;}
   .oc-baslik{display:block;font-family:'Lora',serif;font-weight:600;font-size:22px;
     line-height:1.25;color:#fff;}
@@ -701,7 +699,6 @@
     .oc-dugme{justify-self:start;}
     .oc-baslik{font-size:20px;}
   }
-  @media (prefers-reduced-motion:reduce){ .oc-etiket::before{animation:none;} }
   /* ================= EKİP — KADEMELİ DÜZEN ================= */
   .team-grid.kademeli{display:block;}
   .kademe{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;}
