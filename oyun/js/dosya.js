@@ -1,17 +1,17 @@
 // Kayıt dosyası. Dışarıdan gelen dosya güvenilmezdir: boyutu, yapısı ve alan türleri denetlenir; DOM bilmez.
-import * as M from './motor.js?v=ae59578e71';
-import { SIRA, OYNANIR } from './partiler.js?v=ae59578e71';
-import { OLAY } from './olaylar.js?v=ae59578e71';
-import { KART } from './kartlar.js?v=ae59578e71';
-import { SONLAR } from './metinler.js?v=ae59578e71';
-import { adaUygun } from './kibris.js?v=ae59578e71';
-import { yerelUygun } from './yerel.js?v=ae59578e71';
-import { gorusmeUygun } from './gorusme.js?v=ae59578e71';
-import { kurultayUygun } from './kurultay.js?v=ae59578e71';
-import { genelUygun, secimIlUygun } from './genel.js?v=ae59578e71';
-import { radyoUygun } from './radyo.js?v=ae59578e71';
-import { maddeUygun } from './senato.js?v=ae59578e71';
-import { YASA } from './yasalar.js?v=ae59578e71';
+import * as M from './motor.js?v=3b1069c5db';
+import { SIRA, OYNANIR } from './partiler.js?v=3b1069c5db';
+import { OLAY } from './olaylar.js?v=3b1069c5db';
+import { KART } from './kartlar.js?v=3b1069c5db';
+import { SONLAR } from './metinler.js?v=3b1069c5db';
+import { adaUygun } from './kibris.js?v=3b1069c5db';
+import { yerelUygun } from './yerel.js?v=3b1069c5db';
+import { gorusmeUygun } from './gorusme.js?v=3b1069c5db';
+import { kurultayUygun } from './kurultay.js?v=3b1069c5db';
+import { genelUygun, secimIlUygun } from './genel.js?v=3b1069c5db';
+import { radyoUygun } from './radyo.js?v=3b1069c5db';
+import { maddeUygun } from './senato.js?v=3b1069c5db';
+import { YASA } from './yasalar.js?v=3b1069c5db';
 
 export const DOSYA_SINIRI = 300_000; // uzun bir oyunun kaydı 30 bin karakter kadardır
 const EKRANLAR = ['olay', 'sonuc', 'kart', 'masa', 'danisman', 'gorusme', 'kurultay', 'kampanya', 'radyo', 'kurma', 'konferans', 'yerel', 'yerelSonuc', 'yasalar', 'oylama', 'oylamaSonuc', 'secim', 'son'];

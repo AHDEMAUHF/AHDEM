@@ -1,8 +1,8 @@
 // Başarımlar. Koşullar yalnızca oyun durumundan (S) okunur; DOM bilmez. Kazanılanlar bu cihazda oyunlar arasında birikir.
-import { kazanan73, onde } from './genel.js?v=ae59578e71';
-import { iktidarda, basbakanMi, ortaklar, hukumetVar, partiBirligi, oyOrani } from './motor.js?v=ae59578e71';
-import { OYNANIR, PARTILER, BAKANLIKLAR } from './partiler.js?v=ae59578e71';
-import { sizinki } from './yerel.js?v=ae59578e71';
+import { kazanan73, onde } from './genel.js?v=3b1069c5db';
+import { iktidarda, basbakanMi, ortaklar, hukumetVar, partiBirligi, oyOrani } from './motor.js?v=3b1069c5db';
+import { OYNANIR, PARTILER, BAKANLIKLAR } from './partiler.js?v=3b1069c5db';
+import { sizinki } from './yerel.js?v=3b1069c5db';
 
 const BUYUK = ['istanbul', 'ankara', 'izmir'];
 const s = (S, ad) => S.sayac?.[ad] || 0;

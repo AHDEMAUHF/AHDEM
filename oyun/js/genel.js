@@ -1,9 +1,9 @@
 // 1977 genel seçim kampanyası, illere göre oy ve vekil dağılımı, ortak liste. DOM bilmez.
 // S.genel = { tarz, ek, konu, gezi: { il: [konu, …] }, butce: { afis, sandik, ekip }, ortak, iller: [il], radyo }
-import { oyOrani, sandalyeDagit, gurultu, iktidarda, etkiUygula, haber } from './motor.js?v=ae59578e71';
-import { PARTILER, SIRA } from './partiler.js?v=ae59578e71';
-import { IL, ILLER } from './iller.js?v=ae59578e71';
-import { say } from './hafiza.js?v=ae59578e71';
+import { oyOrani, sandalyeDagit, gurultu, iktidarda, etkiUygula, haber } from './motor.js?v=3b1069c5db';
+import { PARTILER, SIRA } from './partiler.js?v=3b1069c5db';
+import { IL, ILLER } from './iller.js?v=3b1069c5db';
+import { say } from './hafiza.js?v=3b1069c5db';
 
 export const KONULAR = {
   ekmek: { ad: 'Geçim ve pahalılık', slogan: 'Tencere kaynamıyorsa siyaset boş laftır.' },

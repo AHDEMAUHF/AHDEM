@@ -1,32 +1,32 @@
 // Arayüz: motorun durumunu çizer, tıklamaları motora iletir.
-import * as M from './motor.js?v=ae59578e71';
-import { huzursuzNedenleri, kanatBagi, grupDurumu, kesimDurumu } from './baski.js?v=ae59578e71';
-import { PARTILER, SIRA, OYNANIR, KESIMLER, GRUPLAR, BAKANLIKLAR, ISTEK } from './partiler.js?v=ae59578e71';
-import { YASALAR, YASA } from './yasalar.js?v=ae59578e71';
-import { OLAY } from './olaylar.js?v=ae59578e71';
-import { OLAY_FOTO } from './olayfoto.js?v=ae59578e71';
-import { KART } from './kartlar.js?v=ae59578e71';
-import { simge } from './simgeler.js?v=ae59578e71';
-import * as K from './kibris.js?v=ae59578e71';
-import * as Y from './yerel.js?v=ae59578e71';
-import { adaHaritasi } from './harita.js?v=ae59578e71';
-import { muzikBaslat, sesDugmesi } from './ses.js?v=ae59578e71';
-import { hedefSonuclari } from './hedefler.js?v=ae59578e71';
-import { IPUCLARI, rehberDurumu, adim } from './rehber.js?v=ae59578e71';
-import { FOTO, FOTO_ALBUM, FOTO_KAYNAK, SONLAR, KITAPLIK, NASIL, TARIH, HEDEF_SONU } from './metinler.js?v=ae59578e71';
-import { skorOku, skorKaydet } from './skorlar.js?v=ae59578e71';
-import { bagla, kisiMaddesi, MADDELER, MADDE, TURLER } from './ansiklopedi.js?v=ae59578e71';
-import { BASARIMLAR, BASARIM, BOLUMLER, basarimTara, kasaOku, kasaYaz } from './basarimlar.js?v=ae59578e71';
-import { anilar, hafizaPuani, ANILAR } from './hafiza.js?v=ae59578e71';
-import * as GN from './genel.js?v=ae59578e71';
-import * as RD from './radyo.js?v=ae59578e71';
-import { IL, ILLER } from './iller.js?v=ae59578e71';
-import { KUTU, SINIR, ORTA } from './turkiye.js?v=ae59578e71';
-import * as G from './gorusme.js?v=ae59578e71';
-import * as KU from './kurultay.js?v=ae59578e71';
-import { AYARLAR, ayarDegis, metinEtkisi, metinYonu, senatoTahmini, kulisYap, KULIS_SINIRI } from './senato.js?v=ae59578e71';
-import { ASAMALAR, asama } from './ordu.js?v=ae59578e71';
-import { dosyaOku, dosyaAdi, DOSYA_SINIRI } from './dosya.js?v=ae59578e71';
+import * as M from './motor.js?v=3b1069c5db';
+import { huzursuzNedenleri, kanatBagi, grupDurumu, kesimDurumu } from './baski.js?v=3b1069c5db';
+import { PARTILER, SIRA, OYNANIR, KESIMLER, GRUPLAR, BAKANLIKLAR, ISTEK } from './partiler.js?v=3b1069c5db';
+import { YASALAR, YASA } from './yasalar.js?v=3b1069c5db';
+import { OLAY } from './olaylar.js?v=3b1069c5db';
+import { OLAY_FOTO } from './olayfoto.js?v=3b1069c5db';
+import { KART } from './kartlar.js?v=3b1069c5db';
+import { simge } from './simgeler.js?v=3b1069c5db';
+import * as K from './kibris.js?v=3b1069c5db';
+import * as Y from './yerel.js?v=3b1069c5db';
+import { adaHaritasi } from './harita.js?v=3b1069c5db';
+import { muzikBaslat, sesDugmesi } from './ses.js?v=3b1069c5db';
+import { hedefSonuclari } from './hedefler.js?v=3b1069c5db';
+import { IPUCLARI, rehberDurumu, adim } from './rehber.js?v=3b1069c5db';
+import { FOTO, FOTO_ALBUM, FOTO_KAYNAK, SONLAR, KITAPLIK, NASIL, TARIH, HEDEF_SONU } from './metinler.js?v=3b1069c5db';
+import { skorOku, skorKaydet } from './skorlar.js?v=3b1069c5db';
+import { bagla, kisiMaddesi, MADDELER, MADDE, TURLER } from './ansiklopedi.js?v=3b1069c5db';
+import { BASARIMLAR, BASARIM, BOLUMLER, basarimTara, kasaOku, kasaYaz } from './basarimlar.js?v=3b1069c5db';
+import { anilar, hafizaPuani, ANILAR } from './hafiza.js?v=3b1069c5db';
+import * as GN from './genel.js?v=3b1069c5db';
+import * as RD from './radyo.js?v=3b1069c5db';
+import { IL, ILLER } from './iller.js?v=3b1069c5db';
+import { KUTU, SINIR, ORTA } from './turkiye.js?v=3b1069c5db';
+import * as G from './gorusme.js?v=3b1069c5db';
+import * as KU from './kurultay.js?v=3b1069c5db';
+import { AYARLAR, ayarDegis, metinEtkisi, metinYonu, senatoTahmini, kulisYap, KULIS_SINIRI } from './senato.js?v=3b1069c5db';
+import { ASAMALAR, asama } from './ordu.js?v=3b1069c5db';
+import { dosyaOku, dosyaAdi, DOSYA_SINIRI } from './dosya.js?v=3b1069c5db';
 
 const KAYIT = 'ahdem-guvenoyu-yuva-', ESKI = 'ahdem-guvenoyu-1', YUVALAR = Array.from({ length: 12 }, (_, i) => i + 1);
 const $ = (s, k = document) => k.querySelector(s);
@@ -269,7 +269,7 @@ function gazete(ust, baslik, govde, sim, kisi, alt = '', resim = '') {
   return `<article class="gazete"><header><div class="logo-g">BAŞKENT POSTASI</div><div class="kunye"><span>${M.tarihYaz(S.ay)}</span><span>Bağımsız siyasî gazete</span><span>${S.ay < 14 ? '100' : S.ay < 30 ? '150' : '250'} kuruş</span></div></header>
   <p class="spot">${yaz(ust)}</p><h2 tabindex="-1">${yaz(baslik)}</h2>${resim}<div class="g-govde${resim ? ' resimli' : ''}">${resim ? '' : kisi ? (kisiMaddesi(kisi) ? `<button type="button" class="foto-d" data-e="madde" data-d="${kisiMaddesi(kisi)}" aria-label="${yaz(kisi)} kimdir?">${foto(kisi, sim, 'klise')}</button>` : foto(kisi, sim, 'klise')) : `<span class="klise-s">${simge(sim)}</span>`}<div>${govde}</div></div>${alt}</article>`;
 }
-const secenekListe = (l, e) => `<div class="secenekler">${l.map((x, i) => `<button type="button" class="secenek" data-e="${e}" data-d="${i}"${x.engel ? ' disabled' : ''}>${x.ozel ? `<em class="partice">${yaz(P(x.ozel).kisa)} çizgisi</em>` : ''}<b>${yaz(x.ad)}</b>${etkiRozet(x.etki, x.yon, x.ek)}${x.not ? `<small class="not">${yaz(x.not)}</small>` : ''}${x.engel ? `<small>${yaz(x.engel)}</small>` : ''}</button>`).join('')}</div>`;
+const secenekListe = (l, e) => `<div class="secenekler">${l.map((x, i) => `<button type="button" class="secenek" data-e="${e}" data-d="${i}"${x.engel ? ' disabled' : ''}><b>${yaz(x.ad)}</b>${etkiRozet(x.etki, x.yon, x.ek)}${x.not ? `<small class="not">${yaz(x.not)}</small>` : ''}${x.engel ? `<small>${yaz(x.engel)}</small>` : ''}</button>`).join('')}</div>`;
 function eOlay() {
   const o = OLAY[S.ekran.id], ki = { ortaklik_teklifi: S.bayrak.ortaklik && P(S.bayrak.ortaklik.basbakan).lider, rakip_hukumet: S.bayrak.aday && P(S.bayrak.aday.basbakan).lider, ktfd: 'Rauf Denktaş', gorev_verildi: 'Fahri Korutürk' }[o.id];
   return gazete(cagir(o.ust), cagir(o.ad), `${o.iz && S.iz[o.iz] !== undefined ? `<p class="zincir">${M.tarihYaz(S.iz[o.iz])} kararınızın devamı</p>` : ''}<p>${bagla(yaz(cagir(o.metin)))}</p>`, o.simge, ki && FOTO[ki] ? ki : null, o.id === 'secim_sonucu' ? `<p class="g-tarih">${dugme('pencere', 'Buraya nasıl geldik? 1960-1973', { s: 'dugme ince', d: 'tarih' })}</p>` : '', olayFoto(OLAY_FOTO[o.id])) + secenekListe(M.secenekler(S, o), 'olay');

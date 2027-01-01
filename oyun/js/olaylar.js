@@ -1,20 +1,20 @@
 // Olaylar. ay: ilk çıkabileceği ay (0 = Ekim 1973), pencere: kaç ay bekleyebileceği.
 // ek: motorun dışında, yap içinde olan etkinin ekranda görünen karşılığı [ad, miktar, tür]. not: sonucu sayıya dökülemeyen seçenek için tek cümle. gelis: iktidardayken olayın kendi getirdiği etki.
 // iktidar / muhalefet: oyuncunun konumuna göre seçenekler. gidis: oyuncu muhalefetteyken kendiliğinden olan etki.
-import { PARTILER, BAKANLIKLAR } from './partiler.js?v=ae59578e71';
-import { YASA } from './yasalar.js?v=ae59578e71';
-import { kanatDerdi, ayril, altSinir } from './baski.js?v=ae59578e71';
-import { iktidarda, basbakanMi, ortaklar, hukumetVar, iktidarSandalye, tarih, oyuncuHizipleri, partiTepkisi, ERKEN_SON } from './motor.js?v=ae59578e71';
-import { DUZENLER, TUR_SINIRI, EN_COK, adaKur, konferansAc, karsiKabul, harekatYap, kaos, pay, savasAyi, gecHarekat, hatlar, ilerlenebilir } from './kibris.js?v=ae59578e71';
-import { KOSK, PARTI_OLAYLARI } from './partiye.js?v=ae59578e71';
-import { KAMPANYA_OLAYLARI } from './genel.js?v=ae59578e71';
-import { RADYO_OLAYLARI } from './radyo.js?v=ae59578e71';
-import { SENATO_OLAYLARI } from './senato.js?v=ae59578e71';
-import { KURULTAY_OLAYLARI } from './kurultay.js?v=ae59578e71';
-import { ORDU_OLAYLARI } from './ordu.js?v=ae59578e71';
-import { ZINCIR } from './zincir.js?v=ae59578e71';
-import { hatirla } from './hafiza.js?v=ae59578e71';
-import { yerelKur, yerelAc, sandikAc, sizinki } from './yerel.js?v=ae59578e71';
+import { PARTILER, BAKANLIKLAR } from './partiler.js?v=3b1069c5db';
+import { YASA } from './yasalar.js?v=3b1069c5db';
+import { kanatDerdi, ayril, altSinir } from './baski.js?v=3b1069c5db';
+import { iktidarda, basbakanMi, ortaklar, hukumetVar, iktidarSandalye, tarih, oyuncuHizipleri, partiTepkisi, ERKEN_SON } from './motor.js?v=3b1069c5db';
+import { DUZENLER, TUR_SINIRI, EN_COK, adaKur, konferansAc, karsiKabul, harekatYap, kaos, pay, savasAyi, gecHarekat, hatlar, ilerlenebilir } from './kibris.js?v=3b1069c5db';
+import { KOSK, PARTI_OLAYLARI } from './partiye.js?v=3b1069c5db';
+import { KAMPANYA_OLAYLARI } from './genel.js?v=3b1069c5db';
+import { RADYO_OLAYLARI } from './radyo.js?v=3b1069c5db';
+import { SENATO_OLAYLARI } from './senato.js?v=3b1069c5db';
+import { KURULTAY_OLAYLARI } from './kurultay.js?v=3b1069c5db';
+import { ORDU_OLAYLARI } from './ordu.js?v=3b1069c5db';
+import { ZINCIR } from './zincir.js?v=3b1069c5db';
+import { hatirla } from './hafiza.js?v=3b1069c5db';
+import { yerelKur, yerelAc, sandikAc, sizinki } from './yerel.js?v=3b1069c5db';
 const kisa = p => PARTILER[p].kisa;
 function kanatKop(S, A, pay) {
   const b = S.bloklar.find(x => x.id === S.bayrak.kanat); if (!b) return;

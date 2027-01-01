@@ -1,5 +1,5 @@
 // Ordu hattı: komutanlarla ilişki (S.kom), şûra, mektup, muhtıra ve darbeden önceki son çıkış.
-import { rast, hukumetVar, iktidarda, tarih } from './motor.js?v=ae59578e71';
+import { rast, hukumetVar, iktidarda, tarih } from './motor.js?v=3b1069c5db';
 
 export const DARBE = 12, MUHTIRA = 20, MEKTUP = 28, RAHATSIZ = 45;
 export const ASAMALAR = ['Sakin', 'Rahatsız', 'Mektup', 'Muhtıra', 'Darbe eşiği'];

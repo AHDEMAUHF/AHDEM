@@ -1,20 +1,20 @@
 // Oyun kuralları. Arayüzden tamamen bağımsızdır; Node ile test edilir.
-import { suruyor as adaSuruyor } from './kibris.js?v=ae59578e71';
-import { PARTI_EK, OZEL, SAG, PARTI_OLAYLARI } from './partiye.js?v=ae59578e71';
-import { PARTILER, SIRA, HIZIPLER, AI_BLOKLARI, OYNANIR, KESIMLER, YAKINLIK, BAKANLIKLAR, ISTEK, ILISKILER, DANISMANLAR, KURULACAK } from './partiler.js?v=ae59578e71';
-import { YASALAR, YASA } from './yasalar.js?v=ae59578e71';
-import { OLAYLAR, OLAY } from './olaylar.js?v=ae59578e71';
-import { KARTLAR, KART } from './kartlar.js?v=ae59578e71';
-import { ozetOncesi, ozetYaz } from './ozet.js?v=ae59578e71';
-import { hedefSonuclari } from './hedefler.js?v=ae59578e71';
-import { hafizaPuani, hatirla, say } from './hafiza.js?v=ae59578e71';
-import { izBirak, zincirAdaylari } from './zincir.js?v=ae59578e71';
-import { metinYonu, senatoKur, senatoyaGonder, senatoIslet, senatoda, yururluge, yururlukEtkisi, yururlukYonu } from './senato.js?v=ae59578e71';
-import { sandigiSay } from './genel.js?v=ae59578e71';
-import { sozVar, sozIslet } from './gorusme.js?v=ae59578e71';
-import { yarisVar } from './kurultay.js?v=ae59578e71';
-import { orduIslet, orduOlaylari, DARBE } from './ordu.js?v=ae59578e71';
-import { baskiKur, baskiIslet, baskiOlaylari, grupDelta, grupUygula } from './baski.js?v=ae59578e71';
+import { suruyor as adaSuruyor } from './kibris.js?v=3b1069c5db';
+import { PARTI_EK, OZEL, SAG, PARTI_OLAYLARI } from './partiye.js?v=3b1069c5db';
+import { PARTILER, SIRA, HIZIPLER, AI_BLOKLARI, OYNANIR, KESIMLER, YAKINLIK, BAKANLIKLAR, ISTEK, ILISKILER, DANISMANLAR, KURULACAK } from './partiler.js?v=3b1069c5db';
+import { YASALAR, YASA } from './yasalar.js?v=3b1069c5db';
+import { OLAYLAR, OLAY } from './olaylar.js?v=3b1069c5db';
+import { KARTLAR, KART } from './kartlar.js?v=3b1069c5db';
+import { ozetOncesi, ozetYaz } from './ozet.js?v=3b1069c5db';
+import { hedefSonuclari } from './hedefler.js?v=3b1069c5db';
+import { hafizaPuani, hatirla, say } from './hafiza.js?v=3b1069c5db';
+import { izBirak, zincirAdaylari } from './zincir.js?v=3b1069c5db';
+import { metinYonu, senatoKur, senatoyaGonder, senatoIslet, senatoda, yururluge, yururlukEtkisi, yururlukYonu } from './senato.js?v=3b1069c5db';
+import { sandigiSay } from './genel.js?v=3b1069c5db';
+import { sozVar, sozIslet } from './gorusme.js?v=3b1069c5db';
+import { yarisVar } from './kurultay.js?v=3b1069c5db';
+import { orduIslet, orduOlaylari, DARBE } from './ordu.js?v=3b1069c5db';
+import { baskiKur, baskiIslet, baskiOlaylari, grupDelta, grupUygula } from './baski.js?v=3b1069c5db';
 
 export const SURUM = 1;
 export const SON_AY = 44; // 0 = Ekim 1973, 44 = Haziran 1977
