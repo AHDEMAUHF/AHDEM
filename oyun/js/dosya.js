@@ -1,16 +1,16 @@
 // Kayıt dosyası. Dışarıdan gelen dosya güvenilmezdir: boyutu, yapısı ve alan türleri denetlenir; DOM bilmez.
-import * as M from './motor.js?v=292f7dff84';
-import { SIRA, OYNANIR } from './partiler.js?v=292f7dff84';
-import { OLAY } from './olaylar.js?v=292f7dff84';
-import { KART } from './kartlar.js?v=292f7dff84';
-import { SONLAR } from './metinler.js?v=292f7dff84';
-import { adaUygun } from './kibris.js?v=292f7dff84';
-import { yerelUygun } from './yerel.js?v=292f7dff84';
+import * as M from './motor.js?v=92de07f54f';
+import { SIRA, OYNANIR } from './partiler.js?v=92de07f54f';
+import { OLAY } from './olaylar.js?v=92de07f54f';
+import { KART } from './kartlar.js?v=92de07f54f';
+import { SONLAR } from './metinler.js?v=92de07f54f';
+import { adaUygun } from './kibris.js?v=92de07f54f';
+import { yerelUygun } from './yerel.js?v=92de07f54f';
 
 export const DOSYA_SINIRI = 300_000; // uzun bir oyunun kaydı 30 bin karakter kadardır
 const EKRANLAR = ['olay', 'sonuc', 'kart', 'masa', 'danisman', 'kurma', 'konferans', 'yerel', 'yerelSonuc', 'yasalar', 'oylama', 'oylamaSonuc', 'secim', 'son'];
 const METIN = ['metin', 'aciklama', 'haber', 'neden', 'durum', 'baslik']; // tırnak yalnızca düz yazıda olabilir
-const SONRADAN = ['kapali', 'kopus', 'arasi', 'basarisiz', 'erkenRet', 'askida', 'ozet', 'secim', 'ada', 'yerel', 'akis']; // eski kayıtlarda bulunmayabilir
+const SONRADAN = ['kapali', 'kopus', 'arasi', 'basarisiz', 'erkenRet', 'askida', 'ozet', 'secim', 'ada', 'yerel', 'akis', 'hafiza', 'sayac', 'iz', 'basarim']; // eski kayıtlarda bulunmayabilir
 const BOZUK = 'Dosya bozuk ya da bu oyunun kaydı değil.';
 
 const nesne = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -37,6 +37,7 @@ function yapiUygun(k) {
   const parti = p => SIRA.includes(p);
   return nesne(k.ekran) && EKRANLAR.includes(k.ekran.tur) && (k.ekran.tur !== 'olay' || !!OLAY[k.ekran.id]) && (k.ekran.tur !== 'kart' || !!KART[k.ekran.id]) && adaUygun(k.ada) && yerelUygun(k.yerel, k.ekran.tur) && (k.ekran.tur !== 'konferans' || !!k.ada)
     && hepsi(k.kuyruk, id => !!OLAY[id]) && hepsi(k.el, id => !!KART[id]) && hepsi(k.hukumet.uyeler, parti)
+    && (k.hafiza === undefined || hepsi(k.hafiza, a => nesne(a) && parti(a.p) && typeof a.tur === 'string' && Number.isFinite(a.ay))) && (k.basarim === undefined || hepsi(k.basarim, x => typeof x === 'string'))
     && hepsi(k.gunluk, g => nesne(g) && typeof g.metin === 'string' && typeof g.tur === 'string' && Number.isFinite(g.ay))
     && hepsi(k.bloklar, b => nesne(b) && parti(b.parti) && typeof b.id === 'string' && Number.isFinite(b.n) && Number.isFinite(b.sadakat))
     && Object.keys(ornek.sandalye).every(p => k.sandalye[p] === undefined || Number.isFinite(k.sandalye[p])) && Number.isFinite(k.sandalye[k.parti])
