@@ -1,10 +1,10 @@
 // Yasa pazarlığı ve Cumhuriyet Senatosu. DOM bilmez.
 // Pazarlık: teklif sahibi üç başlığı yumuşatır ya da sertleştirir; gruplar yeni metne göre oy verir, yürürlüğe giren de o metindir.
 // Senato: Millet Meclisinden geçen metin bir ay sonra Senatoda oylanır. S.senato = { uye: { parti: n }, bekleyen: [{ id, sahibi, destek, madde, ay, kulis }] }
-import { YASA } from './yasalar.js?v=270f8d3c12';
-import { PARTILER, OYNANIR } from './partiler.js?v=270f8d3c12';
-import { rast, gurultu, haber, iktidarda, basbakanMi, hukumetVar, ortaklar, maddeSever, iliskiDegis, oylamaBaslat, oyOrani, yuzde } from './motor.js?v=270f8d3c12';
-import { hatirla, say } from './hafiza.js?v=270f8d3c12';
+import { YASA } from './yasalar.js?v=ae59578e71';
+import { PARTILER, OYNANIR } from './partiler.js?v=ae59578e71';
+import { rast, gurultu, haber, iktidarda, basbakanMi, hukumetVar, ortaklar, maddeSever, iliskiDegis, oylamaBaslat, oyOrani, yuzde } from './motor.js?v=ae59578e71';
+import { hatirla, say } from './hafiza.js?v=ae59578e71';
 
 export const AYARLAR = {
   kapsam: { ad: 'Kapsam', secim: { '-1': ['Dar tut', 'Karşı çıkan yumuşar, yasanın etkisi azalır'], 0: ['Olduğu gibi', ''], 1: ['Geniş tut', 'İsteyen daha çok ister, karşı çıkan daha çok direnir'] } },

@@ -1,7 +1,7 @@
 // Zincirleme olaylar: bugünkü karar aylar sonra karşınıza çıkar.
 // IZLER: hangi olayda hangi seçenek iz bırakır. Olay: iz = bekledigi iz, bekle = [en az, en çok] ay.
-import { PARTILER } from './partiler.js?v=270f8d3c12';
-import { unut, say, anilar, hatirla, ANILAR, hafizaPuani } from './hafiza.js?v=270f8d3c12';
+import { PARTILER } from './partiler.js?v=ae59578e71';
+import { unut, say, anilar, hatirla, ANILAR, hafizaPuani } from './hafiza.js?v=ae59578e71';
 
 export const IZLER = {
   cezaevi: { 'Koşulların düzelmesini iste': 'cezaevi_yumusak', 'Kapıdaki ailelerle konuş': 'cezaevi_yumusak', 'Düzenin sağlanmasını savun': 'cezaevi_sert', '"Devlet isyanla pazarlık etmez" de': 'cezaevi_sert' },

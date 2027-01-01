@@ -1,20 +1,22 @@
 // Kayıt dosyası. Dışarıdan gelen dosya güvenilmezdir: boyutu, yapısı ve alan türleri denetlenir; DOM bilmez.
-import * as M from './motor.js?v=270f8d3c12';
-import { SIRA, OYNANIR } from './partiler.js?v=270f8d3c12';
-import { OLAY } from './olaylar.js?v=270f8d3c12';
-import { KART } from './kartlar.js?v=270f8d3c12';
-import { SONLAR } from './metinler.js?v=270f8d3c12';
-import { adaUygun } from './kibris.js?v=270f8d3c12';
-import { yerelUygun } from './yerel.js?v=270f8d3c12';
-import { gorusmeUygun } from './gorusme.js?v=270f8d3c12';
-import { kurultayUygun } from './kurultay.js?v=270f8d3c12';
-import { maddeUygun } from './senato.js?v=270f8d3c12';
-import { YASA } from './yasalar.js?v=270f8d3c12';
+import * as M from './motor.js?v=ae59578e71';
+import { SIRA, OYNANIR } from './partiler.js?v=ae59578e71';
+import { OLAY } from './olaylar.js?v=ae59578e71';
+import { KART } from './kartlar.js?v=ae59578e71';
+import { SONLAR } from './metinler.js?v=ae59578e71';
+import { adaUygun } from './kibris.js?v=ae59578e71';
+import { yerelUygun } from './yerel.js?v=ae59578e71';
+import { gorusmeUygun } from './gorusme.js?v=ae59578e71';
+import { kurultayUygun } from './kurultay.js?v=ae59578e71';
+import { genelUygun, secimIlUygun } from './genel.js?v=ae59578e71';
+import { radyoUygun } from './radyo.js?v=ae59578e71';
+import { maddeUygun } from './senato.js?v=ae59578e71';
+import { YASA } from './yasalar.js?v=ae59578e71';
 
 export const DOSYA_SINIRI = 300_000; // uzun bir oyunun kaydı 30 bin karakter kadardır
-const EKRANLAR = ['olay', 'sonuc', 'kart', 'masa', 'danisman', 'gorusme', 'kurultay', 'kurma', 'konferans', 'yerel', 'yerelSonuc', 'yasalar', 'oylama', 'oylamaSonuc', 'secim', 'son'];
+const EKRANLAR = ['olay', 'sonuc', 'kart', 'masa', 'danisman', 'gorusme', 'kurultay', 'kampanya', 'radyo', 'kurma', 'konferans', 'yerel', 'yerelSonuc', 'yasalar', 'oylama', 'oylamaSonuc', 'secim', 'son'];
 const METIN = ['metin', 'aciklama', 'haber', 'neden', 'durum', 'baslik']; // tırnak yalnızca düz yazıda olabilir
-const SONRADAN = ['kapali', 'kopus', 'arasi', 'basarisiz', 'erkenRet', 'askida', 'ozet', 'secim', 'ada', 'yerel', 'akis', 'hafiza', 'sayac', 'iz', 'basarim', 'kom', 'senato', 'soz', 'sozum', 'gorusme', 'kurultay']; // eski kayıtlarda bulunmayabilir
+const SONRADAN = ['kapali', 'kopus', 'arasi', 'basarisiz', 'erkenRet', 'askida', 'ozet', 'secim', 'ada', 'yerel', 'akis', 'hafiza', 'sayac', 'iz', 'basarim', 'kom', 'senato', 'soz', 'sozum', 'gorusme', 'kurultay', 'genel', 'radyo']; // eski kayıtlarda bulunmayabilir
 const BOZUK = 'Dosya bozuk ya da bu oyunun kaydı değil.';
 
 const nesne = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -40,7 +42,7 @@ function yapiUygun(k) {
   const ornek = M.yeniOyun(k.parti, k.zorluk, 1);
   for (const a in ornek) if (k[a] === undefined ? !SONRADAN.includes(a) : a !== 'ekran' && !(a === 'gorev' && k[a] === null) && !turUyar(ornek[a], k[a])) return false;
   const parti = p => SIRA.includes(p);
-  return nesne(k.ekran) && EKRANLAR.includes(k.ekran.tur) && (k.ekran.tur !== 'olay' || !!OLAY[k.ekran.id]) && (k.ekran.tur !== 'kart' || !!KART[k.ekran.id]) && adaUygun(k.ada) && yerelUygun(k.yerel, k.ekran.tur) && gorusmeUygun(k.gorusme, k.ekran.tur) && kurultayUygun(k.kurultay, k.ekran.tur)
+  return nesne(k.ekran) && EKRANLAR.includes(k.ekran.tur) && (k.ekran.tur !== 'olay' || !!OLAY[k.ekran.id]) && (k.ekran.tur !== 'kart' || !!KART[k.ekran.id]) && adaUygun(k.ada) && yerelUygun(k.yerel, k.ekran.tur) && gorusmeUygun(k.gorusme, k.ekran.tur) && kurultayUygun(k.kurultay, k.ekran.tur) && genelUygun(k.genel, k.ekran.tur) && radyoUygun(k.radyo, k.ekran.tur) && secimIlUygun(k.sonSecim)
     && (!k.senato || hepsi(k.senato.bekleyen, metinUygun)) && (!k.bayrak.senato || metinUygun(k.bayrak.senato)) && (!k.oylama || maddeUygun(k.oylama.madde)) && (k.sozum === undefined || hepsi(k.sozum, s => nesne(s) && parti(s.p) && !!YASA[s.id] && Number.isFinite(s.son))) && (k.ekran.tur !== 'konferans' || !!k.ada)
     && hepsi(k.kuyruk, id => !!OLAY[id]) && hepsi(k.el, id => !!KART[id]) && hepsi(k.hukumet.uyeler, parti)
     && (k.hafiza === undefined || hepsi(k.hafiza, a => nesne(a) && parti(a.p) && typeof a.tur === 'string' && Number.isFinite(a.ay))) && (k.basarim === undefined || hepsi(k.basarim, x => typeof x === 'string'))

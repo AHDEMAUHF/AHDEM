@@ -1,7 +1,7 @@
 // Kurultayda genel başkanlık yarışı: birlik düşükse bir kanat aday çıkarır. Üç gece, sonra delege oyu. DOM bilmez.
 // S.kurultay = { rakip: blok id, destek: { blok id: % }, gece, yapilan: [ad], sonra: etki, sonuc }
-import { oyuncuHizipleri, partiBirligi, gurultu, haber, etkiUygula, bitir } from './motor.js?v=270f8d3c12';
-import { say } from './hafiza.js?v=270f8d3c12';
+import { oyuncuHizipleri, partiBirligi, gurultu, haber, etkiUygula, bitir } from './motor.js?v=ae59578e71';
+import { say } from './hafiza.js?v=ae59578e71';
 
 export const GECE = 3, DELEGE = 1200, YARIS_ESIGI = 64, OLAGANUSTU = 44;
 const sinirla = (x, a, b) => Math.max(a, Math.min(b, x));

@@ -1,11 +1,11 @@
 // Liderlerle birebir görüşme. Konu seçilir, üç turda hava ısıtılır; eşiği geçerse istenen alınır. DOM bilmez.
 // S.gorusme = { p, konu, tur, hava, esik, soz, sayi: { yöntem: kaç kez }, konusma: [{ kim, metin }], sonuc }
 // S.soz = { parti: { yasa: son ay, gensoru: son ay, kabine: son ay } } · S.sozum = [{ p, id, son }] sizin verdiğiniz yasa sözleri
-import { rast, gurultu, haber, iktidarda, hukumetVar, ortaklar, maddeSever, maddeler, iliskiDegis, teklifBedeli, uyum, etkiUygula } from './motor.js?v=270f8d3c12';
-import { PARTILER } from './partiler.js?v=270f8d3c12';
-import { YASA } from './yasalar.js?v=270f8d3c12';
-import { hafizaPuani, hatirla, say } from './hafiza.js?v=270f8d3c12';
-import { senatoda } from './senato.js?v=270f8d3c12';
+import { rast, gurultu, haber, iktidarda, hukumetVar, ortaklar, maddeSever, maddeler, iliskiDegis, teklifBedeli, uyum, etkiUygula } from './motor.js?v=ae59578e71';
+import { PARTILER } from './partiler.js?v=ae59578e71';
+import { YASA } from './yasalar.js?v=ae59578e71';
+import { hafizaPuani, hatirla, say } from './hafiza.js?v=ae59578e71';
+import { senatoda } from './senato.js?v=ae59578e71';
 
 export const TURLAR = 3, ARA = 5, SOZ_SURESI = 10, GECERLI = 6;
 // Mizaç çarpanları oyun için kurgudur
