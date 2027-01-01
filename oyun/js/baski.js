@@ -1,6 +1,6 @@
 // Baskı grupları, kaybedilen kesimler ve parti içi huzursuzluk. motor.js çağırır; DOM bilmez.
-import { PARTILER, SIRA, HIZIPLER, GRUPLAR, KESIMLER } from './partiler.js?v=b86020a05a';
-import { API, rast, haber, oyOrani, oyKaydir, oyAktar, iktidarda, oyuncuHizipleri, partiBirligi } from './motor.js?v=b86020a05a';
+import { PARTILER, SIRA, HIZIPLER, GRUPLAR, KESIMLER } from './partiler.js?v=02a05fd678';
+import { API, rast, haber, oyOrani, oyKaydir, oyAktar, iktidarda, oyuncuHizipleri, partiBirligi } from './motor.js?v=02a05fd678';
 
 const sinirla = (x, a, b) => Math.max(a, Math.min(b, x));
 // kayip: düşüşlerin çarpanı, kazanc: ilginin çarpanı, huzur: huzursuzluğun çarpanı

@@ -1,12 +1,12 @@
 // Oyun kuralları. Arayüzden tamamen bağımsızdır; Node ile test edilir.
-import { suruyor as adaSuruyor } from './kibris.js?v=b86020a05a';
-import { PARTILER, SIRA, HIZIPLER, AI_BLOKLARI, OYNANIR, KESIMLER, YAKINLIK, BAKANLIKLAR, ISTEK, ILISKILER, DANISMANLAR, KURULACAK } from './partiler.js?v=b86020a05a';
-import { YASALAR, YASA } from './yasalar.js?v=b86020a05a';
-import { OLAYLAR, OLAY } from './olaylar.js?v=b86020a05a';
-import { KARTLAR, KART } from './kartlar.js?v=b86020a05a';
-import { ozetOncesi, ozetYaz } from './ozet.js?v=b86020a05a';
-import { hedefSonuclari } from './hedefler.js?v=b86020a05a';
-import { baskiKur, baskiIslet, baskiOlaylari, grupDelta, grupUygula } from './baski.js?v=b86020a05a';
+import { suruyor as adaSuruyor } from './kibris.js?v=02a05fd678';
+import { PARTILER, SIRA, HIZIPLER, AI_BLOKLARI, OYNANIR, KESIMLER, YAKINLIK, BAKANLIKLAR, ISTEK, ILISKILER, DANISMANLAR, KURULACAK } from './partiler.js?v=02a05fd678';
+import { YASALAR, YASA } from './yasalar.js?v=02a05fd678';
+import { OLAYLAR, OLAY } from './olaylar.js?v=02a05fd678';
+import { KARTLAR, KART } from './kartlar.js?v=02a05fd678';
+import { ozetOncesi, ozetYaz } from './ozet.js?v=02a05fd678';
+import { hedefSonuclari } from './hedefler.js?v=02a05fd678';
+import { baskiKur, baskiIslet, baskiOlaylari, grupDelta, grupUygula } from './baski.js?v=02a05fd678';
 
 export const SURUM = 1;
 export const SON_AY = 44; // 0 = Ekim 1973, 44 = Haziran 1977
@@ -169,7 +169,7 @@ export function yeniOyun(parti, zorluk = 'normal', tohum = Math.floor(Math.rando
     basarisiz: 0, erkenRet: 0, askida: null, // üst üste boşa çıkan görevlendirme, reddedilen erken seçim önergesi, oylama beklerken askıdaki görev
     enf: 15.4, buy: 5.4, isz: 8.1, dov: 2000, dovA: 0, but: -1.5,
     ger: 28, ord: 62, dem: 55, abd: 58, ssc: 38, aet: 50, yun: 42,
-    petrol: 0, ambargo: 0, kibris: 'gergin', ada: null, hashas: 'yasak', kitlik: 0,
+    petrol: 0, ambargo: 0, kibris: 'gergin', ada: null, yerel: null, hashas: 'yasak', kitlik: 0,
     yasalar: {}, reddedilen: {}, gorulen: {}, bekle: {}, danisman: 0, el: [], bayrak: {},
     kuyruk: [], ekran: null, gunluk: [], gecmis: [], karne: { protokol: 0, bozulan: 0, iktidarAy: 0, basbakanAy: 0, guvenoyu: 0 },
     secim: 0, ozet: null,
@@ -484,7 +484,7 @@ export const gorevBende = S => S.gorev?.parti === S.parti;
 export function gorevIade(S) { if (!gorevBende(S)) return false; gorevDevret(S); siradaki(S); return true; }
 // Eski kayıtları yeni kurallara taşır
 export function kayitUyarla(S) {
-  S.ada ??= null;
+  S.ada ??= null; S.yerel ??= null;
   S.kaynak = Math.min(12, S.kaynak); S.arasi = { ...ILISKILER, ...S.arasi };
   S.kapali ??= Object.fromEntries(KURULACAK.map(p => [p, 1])); S.kopus ??= {};
   baskiKur(S);
