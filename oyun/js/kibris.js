@@ -1,6 +1,6 @@
 // Kıbrıs: konferans teklifi, ret sonrası ve harekâtın sınırı. DOM bilmez.
 // S.ada = { elde: denetimdeki pay (%), oran, duzen, taviz: [], tur: yapılan teklif, karsi: karşı teklif, itiraz, ek: hat bir kez daha ilerletildi }
-import { rast, gurultu, iktidarda } from './motor.js?v=92de07f54f';
+import { rast, gurultu, iktidarda } from './motor.js?v=270f8d3c12';
 
 export const EN_AZ = 5, EN_COK = 50, TUR_SINIRI = 3;
 export const DUZENLER = {

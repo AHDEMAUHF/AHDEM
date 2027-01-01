@@ -1,8 +1,8 @@
 // 9 Aralık 1973 yerel seçimi: hazırlık, kampanya, sonuç. DOM bilmez.
 // Kazananların başlangıç dengesi 1973'ün gerçek sonucuna uyar; şehirlerdeki oy oranları oyun için tahminîdir.
 // S.yerel = { yontem, soylem, ittifak, hafta: { şehir: 0-3 }, ek, sonuc: { sehir: { id: { kazanan, oy } }, meclis, fark, etki } | null }
-import { gurultu, oyOrani } from './motor.js?v=92de07f54f';
-import { PARTILER } from './partiler.js?v=92de07f54f';
+import { gurultu, oyOrani } from './motor.js?v=270f8d3c12';
+import { PARTILER } from './partiler.js?v=270f8d3c12';
 
 const o = (CHP, AP, DP, MSP, CGP, MHP, BGS) => ({ CHP, AP, DP, MSP, CGP, MHP, BGS });
 export const SEHIRLER = [
