@@ -1,8 +1,8 @@
 // Başarımlar. Koşullar yalnızca oyun durumundan (S) okunur; DOM bilmez. Kazanılanlar bu cihazda oyunlar arasında birikir.
-import { kazanan73, onde } from './genel.js?v=3b1069c5db';
-import { iktidarda, basbakanMi, ortaklar, hukumetVar, partiBirligi, oyOrani } from './motor.js?v=3b1069c5db';
-import { OYNANIR, PARTILER, BAKANLIKLAR } from './partiler.js?v=3b1069c5db';
-import { sizinki } from './yerel.js?v=3b1069c5db';
+import { kazanan73, onde } from './genel.js?v=d718ca177e';
+import { iktidarda, basbakanMi, ortaklar, hukumetVar, partiBirligi, oyOrani } from './motor.js?v=d718ca177e';
+import { OYNANIR, PARTILER, BAKANLIKLAR } from './partiler.js?v=d718ca177e';
+import { sizinki } from './yerel.js?v=d718ca177e';
 
 const BUYUK = ['istanbul', 'ankara', 'izmir'];
 const s = (S, ad) => S.sayac?.[ad] || 0;
@@ -122,8 +122,6 @@ export const BASARIMLAR = [
   b('parti', 'helal', 2, 'Eski defter kapandı', 'Size kırgın bir liderle aranızı düzeltin', S => s(S, 'helal') > 0),
 
   b('parti', 'kurultay', 2, 'Delege sayımı', 'Kurultayda karşınıza çıkan adayı yenin', S => s(S, 'kurultay') > 0),
-  b('parti', 'gorusme5', 1, 'Kahvesi bol siyaset', 'Aynı dönemde liderlerle beş kez görüşün', S => s(S, 'gorusme') >= 5),
-  b('parti', 'ikna3', 2, 'Gönül alan', 'Liderlerle üç görüşmeyi istediğiniz gibi bitirin', S => s(S, 'ikna') >= 3),
   b('parti', 'koltuk', 1, 'Eski genel başkan', 'Genel başkanlığı kurultayda kaybedin', S => son(S, 'koltuk')),
 
   ...Object.keys(OYNANIR).map(bitir),

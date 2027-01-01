@@ -1,9 +1,9 @@
 // 1977 genel seçim kampanyası, illere göre oy ve vekil dağılımı, ortak liste. DOM bilmez.
 // S.genel = { tarz, ek, konu, gezi: { il: [konu, …] }, butce: { afis, sandik, ekip }, ortak, iller: [il], radyo }
-import { oyOrani, sandalyeDagit, gurultu, iktidarda, etkiUygula, haber } from './motor.js?v=3b1069c5db';
-import { PARTILER, SIRA } from './partiler.js?v=3b1069c5db';
-import { IL, ILLER } from './iller.js?v=3b1069c5db';
-import { say } from './hafiza.js?v=3b1069c5db';
+import { oyOrani, sandalyeDagit, gurultu, iktidarda, etkiUygula, haber } from './motor.js?v=d718ca177e';
+import { PARTILER, SIRA } from './partiler.js?v=d718ca177e';
+import { IL, ILLER } from './iller.js?v=d718ca177e';
+import { say } from './hafiza.js?v=d718ca177e';
 
 export const KONULAR = {
   ekmek: { ad: 'Geçim ve pahalılık', slogan: 'Tencere kaynamıyorsa siyaset boş laftır.' },
@@ -65,7 +65,7 @@ export function ilEki(S, c, s) {
   if (Math.abs(fark(s, P)) < 4) x += g.butce.sandik * .3 * olcek;
   return x;
 }
-const RAKIP = { kolay: .5, normal: .9, zor: 1.2 }; // öteki liderler de meydanlarda
+const RAKIP = { kolay: 1, normal: 1.6, zor: 2.2 }; // öteki liderler de meydanlarda
 export function kampanyaUygula(S, iller) {
   const g = S.genel, P = S.parti;
   for (const c of ILLER) {

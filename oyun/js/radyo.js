@@ -1,9 +1,9 @@
 // Radyo ve TRT konuşması: konu, ton, hedef ve kapanış seçilir, metin parça parça kurulur. DOM bilmez.
 // S.radyo = { konu, ton, hedef, kapanis, donus: 'masa' | 'kampanya', sonuc: { puan, derece, etki } | null }
-import { gurultu, iktidarda, basbakanMi, hukumetVar, ortaklar, etkiUygula, haber } from './motor.js?v=3b1069c5db';
-import { PARTILER } from './partiler.js?v=3b1069c5db';
-import { KONULAR, konuUyumu } from './genel.js?v=3b1069c5db';
-import { say } from './hafiza.js?v=3b1069c5db';
+import { gurultu, iktidarda, basbakanMi, hukumetVar, ortaklar, etkiUygula, haber } from './motor.js?v=d718ca177e';
+import { PARTILER } from './partiler.js?v=d718ca177e';
+import { KONULAR, konuUyumu } from './genel.js?v=d718ca177e';
+import { say } from './hafiza.js?v=d718ca177e';
 
 const KESIM = { ekmek: ['isci', 'memur'], toprak: ['koylu'], is: ['isci', 'tuccar'], hizmet: ['koylu', 'esnaf'], huzur: ['esnaf', 'memur'], maneviyat: ['esnaf', 'koylu'] };
 const GOVDE = {

@@ -1,10 +1,10 @@
 // Yasa pazarlığı ve Cumhuriyet Senatosu. DOM bilmez.
 // Pazarlık: teklif sahibi üç başlığı yumuşatır ya da sertleştirir; gruplar yeni metne göre oy verir, yürürlüğe giren de o metindir.
 // Senato: Millet Meclisinden geçen metin bir ay sonra Senatoda oylanır. S.senato = { uye: { parti: n }, bekleyen: [{ id, sahibi, destek, madde, ay, kulis }] }
-import { YASA } from './yasalar.js?v=3b1069c5db';
-import { PARTILER, OYNANIR } from './partiler.js?v=3b1069c5db';
-import { rast, gurultu, haber, iktidarda, basbakanMi, hukumetVar, ortaklar, maddeSever, iliskiDegis, oylamaBaslat, oyOrani, yuzde } from './motor.js?v=3b1069c5db';
-import { hatirla, say } from './hafiza.js?v=3b1069c5db';
+import { YASA } from './yasalar.js?v=d718ca177e';
+import { PARTILER, OYNANIR } from './partiler.js?v=d718ca177e';
+import { rast, gurultu, haber, iktidarda, basbakanMi, hukumetVar, ortaklar, maddeSever, oylamaBaslat, oyOrani, yuzde } from './motor.js?v=d718ca177e';
+import { hatirla, say } from './hafiza.js?v=d718ca177e';
 
 export const AYARLAR = {
   kapsam: { ad: 'Kapsam', secim: { '-1': ['Dar tut', 'Karşı çıkan yumuşar, yasanın etkisi azalır'], 0: ['Olduğu gibi', ''], 1: ['Geniş tut', 'İsteyen daha çok ister, karşı çıkan daha çok direnir'] } },
@@ -51,8 +51,6 @@ export function yururluge(S, b) {
     m.durum = 'yapildi'; if (iktidarda(S)) S.karne.protokol++;
     for (const p of ortaklar(S)) { const sever = maddeSever(p, y.id) > 0; S.hukumet.sadakat[p] = yuzde(S.hukumet.sadakat[p] + (sever ? (tam ? 14 : 6) : 3)); if (sever && tam) hatirla(S, p, 'soz'); }
   }
-  for (const s of S.sozum.filter(s => s.id === y.id)) { hatirla(S, s.p, 'soz'); iliskiDegis(S, S.parti, s.p, 6); }
-  S.sozum = S.sozum.filter(s => s.id !== y.id);
   haber(S, `${y.ad} Resmî Gazete'de yayımlandı.`, 'yasa');
 }
 
