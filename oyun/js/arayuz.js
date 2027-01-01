@@ -1,18 +1,18 @@
 // Arayüz: motorun durumunu çizer, tıklamaları motora iletir.
-import * as M from './motor.js';
-import { huzursuzNedenleri, kanatBagi, grupDurumu, kesimDurumu } from './baski.js';
-import { PARTILER, SIRA, OYNANIR, KESIMLER, GRUPLAR, BAKANLIKLAR, ISTEK } from './partiler.js';
-import { YASALAR, YASA } from './yasalar.js';
-import { OLAY } from './olaylar.js';
-import { OLAY_FOTO } from './olayfoto.js';
-import { KART } from './kartlar.js';
-import { simge } from './simgeler.js';
-import { muzikBaslat, sesDugmesi } from './ses.js';
-import { hedefSonuclari } from './hedefler.js';
-import { IPUCLARI, rehberDurumu, adim } from './rehber.js';
-import { FOTO, FOTO_ALBUM, FOTO_KAYNAK, SONLAR, KITAPLIK, NASIL, HEDEF_SONU } from './metinler.js';
-import { skorOku, skorKaydet } from './skorlar.js';
-import { dosyaOku, dosyaAdi, DOSYA_SINIRI } from './dosya.js';
+import * as M from './motor.js?v=35f3b269e1';
+import { huzursuzNedenleri, kanatBagi, grupDurumu, kesimDurumu } from './baski.js?v=35f3b269e1';
+import { PARTILER, SIRA, OYNANIR, KESIMLER, GRUPLAR, BAKANLIKLAR, ISTEK } from './partiler.js?v=35f3b269e1';
+import { YASALAR, YASA } from './yasalar.js?v=35f3b269e1';
+import { OLAY } from './olaylar.js?v=35f3b269e1';
+import { OLAY_FOTO } from './olayfoto.js?v=35f3b269e1';
+import { KART } from './kartlar.js?v=35f3b269e1';
+import { simge } from './simgeler.js?v=35f3b269e1';
+import { muzikBaslat, sesDugmesi } from './ses.js?v=35f3b269e1';
+import { hedefSonuclari } from './hedefler.js?v=35f3b269e1';
+import { IPUCLARI, rehberDurumu, adim } from './rehber.js?v=35f3b269e1';
+import { FOTO, FOTO_ALBUM, FOTO_KAYNAK, SONLAR, KITAPLIK, NASIL, HEDEF_SONU } from './metinler.js?v=35f3b269e1';
+import { skorOku, skorKaydet } from './skorlar.js?v=35f3b269e1';
+import { dosyaOku, dosyaAdi, DOSYA_SINIRI } from './dosya.js?v=35f3b269e1';
 
 const KAYIT = 'ahdem-guvenoyu-yuva-', ESKI = 'ahdem-guvenoyu-1', YUVALAR = Array.from({ length: 12 }, (_, i) => i + 1);
 const $ = (s, k = document) => k.querySelector(s);

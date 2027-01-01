@@ -1,10 +1,10 @@
 // Olaylar. ay: ilk çıkabileceği ay (0 = Ekim 1973), pencere: kaç ay bekleyebileceği.
 // ek: motorun dışında, yap içinde olan etkinin ekranda görünen karşılığı [ad, miktar, tür]. not: sonucu sayıya dökülemeyen seçenek için tek cümle. gelis: iktidardayken olayın kendi getirdiği etki.
 // iktidar / muhalefet: oyuncunun konumuna göre seçenekler. gidis: oyuncu muhalefetteyken kendiliğinden olan etki.
-import { PARTILER, BAKANLIKLAR } from './partiler.js';
-import { YASA } from './yasalar.js';
-import { kanatDerdi, ayril, ALT_SINIR } from './baski.js';
-import { iktidarda, basbakanMi, ortaklar, hukumetVar, iktidarSandalye, tarih, oyuncuHizipleri, partiTepkisi, ERKEN_SON } from './motor.js';
+import { PARTILER, BAKANLIKLAR } from './partiler.js?v=35f3b269e1';
+import { YASA } from './yasalar.js?v=35f3b269e1';
+import { kanatDerdi, ayril, ALT_SINIR } from './baski.js?v=35f3b269e1';
+import { iktidarda, basbakanMi, ortaklar, hukumetVar, iktidarSandalye, tarih, oyuncuHizipleri, partiTepkisi, ERKEN_SON } from './motor.js?v=35f3b269e1';
 const kisa = p => PARTILER[p].kisa;
 function kanatKop(S, A, pay) {
   const b = S.bloklar.find(x => x.id === S.bayrak.kanat); if (!b) return;

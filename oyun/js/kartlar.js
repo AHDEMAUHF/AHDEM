@@ -1,6 +1,6 @@
 // Kartlar. deste: parti | hukumet ve dis (yalnızca iktidar) | muhalefet ve dismuh (yalnızca muhalefet). bekle: yeniden çıkana kadar geçecek ay.
-import { ortaklar, hukumetVar, oyuncuHizipleri, iktidarSandalye } from './motor.js';
-import { PARTILER, GRUPLAR } from './partiler.js';
+import { ortaklar, hukumetVar, oyuncuHizipleri, iktidarSandalye } from './motor.js?v=35f3b269e1';
+import { PARTILER, GRUPLAR } from './partiler.js?v=35f3b269e1';
 const kisa = p => PARTILER[p].kisa;
 // En kırgın ve en uzun süredir aranmayan gruplar
 const ihmal = S => Object.keys(GRUPLAR).sort((a, b) => (S.grup[a] - (S.ay - S.grupIlgi[a]) * 2) - (S.grup[b] - (S.ay - S.grupIlgi[b]) * 2));

@@ -1,11 +1,11 @@
 // Oyun kuralları. Arayüzden tamamen bağımsızdır; Node ile test edilir.
-import { PARTILER, SIRA, HIZIPLER, AI_BLOKLARI, OYNANIR, KESIMLER, YAKINLIK, BAKANLIKLAR, ISTEK, ILISKILER, DANISMANLAR, KURULACAK } from './partiler.js';
-import { YASALAR, YASA } from './yasalar.js';
-import { OLAYLAR, OLAY } from './olaylar.js';
-import { KARTLAR, KART } from './kartlar.js';
-import { ozetOncesi, ozetYaz } from './ozet.js';
-import { hedefSonuclari } from './hedefler.js';
-import { baskiKur, baskiIslet, baskiOlaylari, grupDelta, grupUygula } from './baski.js';
+import { PARTILER, SIRA, HIZIPLER, AI_BLOKLARI, OYNANIR, KESIMLER, YAKINLIK, BAKANLIKLAR, ISTEK, ILISKILER, DANISMANLAR, KURULACAK } from './partiler.js?v=35f3b269e1';
+import { YASALAR, YASA } from './yasalar.js?v=35f3b269e1';
+import { OLAYLAR, OLAY } from './olaylar.js?v=35f3b269e1';
+import { KARTLAR, KART } from './kartlar.js?v=35f3b269e1';
+import { ozetOncesi, ozetYaz } from './ozet.js?v=35f3b269e1';
+import { hedefSonuclari } from './hedefler.js?v=35f3b269e1';
+import { baskiKur, baskiIslet, baskiOlaylari, grupDelta, grupUygula } from './baski.js?v=35f3b269e1';
 
 export const SURUM = 1;
 export const SON_AY = 44; // 0 = Ekim 1973, 44 = Haziran 1977
