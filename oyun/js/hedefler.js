@@ -1,5 +1,5 @@
 // Partiye özel dönem hedefleri. Hepsi oyun durumundan ölçülür; motor.js ve arayüz okur, DOM bilmez.
-import { oyOrani } from './motor.js?v=50552fa4ba';
+import { oyOrani } from './motor.js?v=29a3f3e69d';
 
 const oran = x => x.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 // Sayılabilen bir değerin eşiğe ulaşması
@@ -25,6 +25,24 @@ export const HEDEFLER = {
     yasalar('İmam-hatip düzenlemesini ve ahlak dersini yasalaştırın', 'imamhatip', 'ahlak'),
     esik('En az 18 ay hükûmette kalın', S => S.karne.iktidarAy, 18, x => x + ' ay'),
     esik('1977 sonunda en az 75 vekiliniz olsun', S => S.sandalye.MSP, 75, x => x + ' vekil'),
+  ],
+  DP: [
+    esik('1977 sonunda en az 50 vekiliniz olsun', S => S.sandalye.DP, 50, x => x + ' vekil'),
+    yasalar('Taban fiyatlarını ve ihracat teşvikini yasalaştırın', 'taban', 'ihracat'),
+    guven('Üreticinin ve esnafın güvenini koruyun', ['ziraat', 'Ziraat'], ['esnafk', 'Esnaf']),
+    esik('En az 12 ay hükûmette kalın', S => S.karne.iktidarAy, 12, x => x + ' ay'),
+  ],
+  CGP: [
+    esik('1977 sonunda en az 20 vekiliniz olsun', S => S.sandalye.CGP, 20, x => x + ' vekil'),
+    yasalar('Üniversite özerkliğini ve ihracat teşvikini yasalaştırın', 'universite', 'ihracat'),
+    guven('Sanayicinin ve memurun güvenini koruyun', ['tusiad', 'TÜSİAD'], ['tobder', 'Memur']),
+    esik('En az 12 ay hükûmette kalın', S => S.karne.iktidarAy, 12, x => x + ' ay'),
+  ],
+  MHP: [
+    esik('1977 sonunda en az 16 vekiliniz olsun', S => S.sandalye.MHP, 16, x => x + ' vekil'),
+    yasalar('Taban fiyatlarını ve küçük sanayi kredisini yasalaştırın', 'taban', 'kucuksanayi'),
+    guven('Esnafın ve üreticinin güvenini koruyun', ['esnafk', 'Esnaf'], ['ziraat', 'Ziraat']),
+    esik('En az 12 ay hükûmette kalın', S => S.karne.iktidarAy, 12, x => x + ' ay'),
   ],
 };
 export const hedefSonuclari = S => (HEDEFLER[S.parti] || []).map(h => ({ ad: h.ad, tamam: !!h.tamam(S), durum: h.durum(S) }));

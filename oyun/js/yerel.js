@@ -1,8 +1,8 @@
 // 9 Aralık 1973 yerel seçimi: hazırlık, kampanya, sonuç. DOM bilmez.
 // Kazananların başlangıç dengesi 1973'ün gerçek sonucuna uyar; şehirlerdeki oy oranları oyun için tahminîdir.
 // S.yerel = { yontem, soylem, ittifak, hafta: { şehir: 0-3 }, ek, sonuc: { sehir: { id: { kazanan, oy } }, meclis, fark, etki } | null }
-import { gurultu, oyOrani } from './motor.js?v=50552fa4ba';
-import { PARTILER } from './partiler.js?v=50552fa4ba';
+import { gurultu, oyOrani } from './motor.js?v=29a3f3e69d';
+import { PARTILER } from './partiler.js?v=29a3f3e69d';
 
 const o = (CHP, AP, DP, MSP, CGP, MHP, BGS) => ({ CHP, AP, DP, MSP, CGP, MHP, BGS });
 export const SEHIRLER = [
@@ -50,6 +50,11 @@ export function nabiz(S, id, kampanya = true) {
 }
 export const birinci = s => Object.keys(s).reduce((a, p) => s[p] > s[a] ? p : a);
 
+// Küçük partinin belediye kazanması beklenmez: bir şehirde bu oyu geçmesi başarı sayılır
+export const IZ = 8;
+export const kucukMu = S => PARTILER[S.parti].oy < 8;
+const basari = (S, s) => kucukMu(S) ? s[S.parti] >= IZ : birinci(s) === S.parti;
+export const izler = S => S.yerel?.sonuc ? SEHIRLER.filter(c => S.yerel.sonuc.sehir[c.id].oy[S.parti] >= IZ) : [];
 const agirlik = id => SEHIR[id].buyuk ? 2 : 1;
 export function haftaDegis(S, id, d) {
   const y = S.yerel, n = (y.hafta[id] || 0) + d; if (!SEHIR[id] || n < 0 || n > SEHIR_SINIRI || d > 0 && kalanHafta(S) < 1) return false;
@@ -64,9 +69,9 @@ export function sandikAc(S, A, kampanya = true) {
   const y = yerelKur(S), sehir = {}; if (y.sonuc) return null;
   let bek = 0, ben = 0;
   for (const c of SEHIRLER) {
-    if (birinci(nabiz(S, c.id, false)) === S.parti) bek += agirlik(c.id);
+    if (basari(S, nabiz(S, c.id, false))) bek += agirlik(c.id);
     const s = nabiz(S, c.id, kampanya); for (const p in s) s[p] = Math.max(.2, s[p] + gurultu(S, s[p] > 12 ? 3.6 : 1));
-    const t = Object.values(s).reduce((a, b) => a + b, 0), k = birinci(s); if (k === S.parti) ben += agirlik(c.id);
+    const t = Object.values(s).reduce((a, b) => a + b, 0), k = birinci(s); if (basari(S, Object.fromEntries(Object.entries(s).map(([p, v]) => [p, v / t * 100])))) ben += agirlik(c.id);
     sehir[c.id] = { kazanan: k, oy: Object.fromEntries(Object.entries(s).map(([p, v]) => [p, yuvarla(v / t * 100)])) };
   }
   const fark = Math.max(-5, Math.min(5, ben - bek)), e = {}, f = k => yuvarla(fark * k);

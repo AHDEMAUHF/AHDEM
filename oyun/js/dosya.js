@@ -1,11 +1,11 @@
 // Kayıt dosyası. Dışarıdan gelen dosya güvenilmezdir: boyutu, yapısı ve alan türleri denetlenir; DOM bilmez.
-import * as M from './motor.js?v=50552fa4ba';
-import { SIRA, OYNANIR } from './partiler.js?v=50552fa4ba';
-import { OLAY } from './olaylar.js?v=50552fa4ba';
-import { KART } from './kartlar.js?v=50552fa4ba';
-import { SONLAR } from './metinler.js?v=50552fa4ba';
-import { adaUygun } from './kibris.js?v=50552fa4ba';
-import { yerelUygun } from './yerel.js?v=50552fa4ba';
+import * as M from './motor.js?v=29a3f3e69d';
+import { SIRA, OYNANIR } from './partiler.js?v=29a3f3e69d';
+import { OLAY } from './olaylar.js?v=29a3f3e69d';
+import { KART } from './kartlar.js?v=29a3f3e69d';
+import { SONLAR } from './metinler.js?v=29a3f3e69d';
+import { adaUygun } from './kibris.js?v=29a3f3e69d';
+import { yerelUygun } from './yerel.js?v=29a3f3e69d';
 
 export const DOSYA_SINIRI = 300_000; // uzun bir oyunun kaydı 30 bin karakter kadardır
 const EKRANLAR = ['olay', 'sonuc', 'kart', 'masa', 'danisman', 'kurma', 'konferans', 'yerel', 'yerelSonuc', 'yasalar', 'oylama', 'oylamaSonuc', 'secim', 'son'];
