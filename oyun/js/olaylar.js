@@ -1,13 +1,13 @@
 // Olaylar. ay: ilk çıkabileceği ay (0 = Ekim 1973), pencere: kaç ay bekleyebileceği.
 // ek: motorun dışında, yap içinde olan etkinin ekranda görünen karşılığı [ad, miktar, tür]. not: sonucu sayıya dökülemeyen seçenek için tek cümle. gelis: iktidardayken olayın kendi getirdiği etki.
 // iktidar / muhalefet: oyuncunun konumuna göre seçenekler. gidis: oyuncu muhalefetteyken kendiliğinden olan etki.
-import { PARTILER, BAKANLIKLAR } from './partiler.js?v=c0296f12da';
-import { YASA } from './yasalar.js?v=c0296f12da';
-import { kanatDerdi, ayril, altSinir } from './baski.js?v=c0296f12da';
-import { iktidarda, basbakanMi, ortaklar, hukumetVar, iktidarSandalye, tarih, oyuncuHizipleri, partiTepkisi, ERKEN_SON } from './motor.js?v=c0296f12da';
-import { DUZENLER, TUR_SINIRI, EN_COK, adaKur, konferansAc, karsiKabul, harekatYap, kaos, pay, savasAyi, gecHarekat, hatlar, ilerlenebilir } from './kibris.js?v=c0296f12da';
-import { KOSK, PARTI_OLAYLARI } from './partiye.js?v=c0296f12da';
-import { yerelKur, yerelAc, sandikAc, sizinki } from './yerel.js?v=c0296f12da';
+import { PARTILER, BAKANLIKLAR } from './partiler.js?v=9fe11067ef';
+import { YASA } from './yasalar.js?v=9fe11067ef';
+import { kanatDerdi, ayril, altSinir } from './baski.js?v=9fe11067ef';
+import { iktidarda, basbakanMi, ortaklar, hukumetVar, iktidarSandalye, tarih, oyuncuHizipleri, partiTepkisi, ERKEN_SON } from './motor.js?v=9fe11067ef';
+import { DUZENLER, TUR_SINIRI, EN_COK, adaKur, konferansAc, karsiKabul, harekatYap, kaos, pay, savasAyi, gecHarekat, hatlar, ilerlenebilir } from './kibris.js?v=9fe11067ef';
+import { KOSK, PARTI_OLAYLARI } from './partiye.js?v=9fe11067ef';
+import { yerelKur, yerelAc, sandikAc, sizinki } from './yerel.js?v=9fe11067ef';
 const kisa = p => PARTILER[p].kisa;
 function kanatKop(S, A, pay) {
   const b = S.bloklar.find(x => x.id === S.bayrak.kanat); if (!b) return;
