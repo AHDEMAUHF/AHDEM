@@ -1,12 +1,12 @@
 // Oyun kuralları. Arayüzden tamamen bağımsızdır; Node ile test edilir.
-import { suruyor as adaSuruyor } from './kibris.js?v=a8bdc1f5cd';
-import { PARTILER, SIRA, HIZIPLER, AI_BLOKLARI, OYNANIR, KESIMLER, YAKINLIK, BAKANLIKLAR, ISTEK, ILISKILER, DANISMANLAR, KURULACAK } from './partiler.js?v=a8bdc1f5cd';
-import { YASALAR, YASA } from './yasalar.js?v=a8bdc1f5cd';
-import { OLAYLAR, OLAY } from './olaylar.js?v=a8bdc1f5cd';
-import { KARTLAR, KART } from './kartlar.js?v=a8bdc1f5cd';
-import { ozetOncesi, ozetYaz } from './ozet.js?v=a8bdc1f5cd';
-import { hedefSonuclari } from './hedefler.js?v=a8bdc1f5cd';
-import { baskiKur, baskiIslet, baskiOlaylari, grupDelta, grupUygula } from './baski.js?v=a8bdc1f5cd';
+import { suruyor as adaSuruyor } from './kibris.js?v=50552fa4ba';
+import { PARTILER, SIRA, HIZIPLER, AI_BLOKLARI, OYNANIR, KESIMLER, YAKINLIK, BAKANLIKLAR, ISTEK, ILISKILER, DANISMANLAR, KURULACAK } from './partiler.js?v=50552fa4ba';
+import { YASALAR, YASA } from './yasalar.js?v=50552fa4ba';
+import { OLAYLAR, OLAY } from './olaylar.js?v=50552fa4ba';
+import { KARTLAR, KART } from './kartlar.js?v=50552fa4ba';
+import { ozetOncesi, ozetYaz } from './ozet.js?v=50552fa4ba';
+import { hedefSonuclari } from './hedefler.js?v=50552fa4ba';
+import { baskiKur, baskiIslet, baskiOlaylari, grupDelta, grupUygula } from './baski.js?v=50552fa4ba';
 
 export const SURUM = 1;
 export const SON_AY = 44; // 0 = Ekim 1973, 44 = Haziran 1977
@@ -158,6 +158,13 @@ function dolasimIslet(S) {
 }
 
 /* ---------------- başlangıç ---------------- */
+// Her oyunda yan olayların bir bölümü hiç çıkmaz, bir bölümü bir ay gecikir. Dönemin ana olayları hep yerindedir.
+const YAN = ['almanya_isci', 'dc10', 'keban', 'kurultay74', 'eurovision', 'dcm', 'trt', 'helsinki', 'diplomatlar', 'hayali_ihracat', 'kosigin', 'lockheed', 'trabzonspor', 'hora', 'hababam', 'abd_savunma', 'islam_konf', 'kiev', 'isparta', 'boru_hatti', 'kadin_yili', 'yumurtalik', 'aselsan', 'niksar', 'cigli', 'metal_grevi', 'odtu_rektor', 'belediye_grev', 'belediye_hazine', 'kibris_esir', 'kibris_viyana'];
+function akisKur(tohum) {
+  const Z = { tohum: tohum ^ 0x5bd1e995 }, a = { atla: [], gec: [] }; // oyunun kendi rastgelelik sırası bozulmasın
+  for (const id of YAN) { if (rast(Z) < .33) a.atla.push(id); else if (rast(Z) < .5) a.gec.push(id); }
+  return a;
+}
 export function yeniOyun(parti, zorluk = 'normal', tohum = Math.floor(Math.random() * 2 ** 31)) {
   const Z = ZORLUKLAR[zorluk];
   const S = {
@@ -172,7 +179,7 @@ export function yeniOyun(parti, zorluk = 'normal', tohum = Math.floor(Math.rando
     petrol: 0, ambargo: 0, kibris: 'gergin', ada: null, yerel: null, hashas: 'yasak', kitlik: 0,
     yasalar: {}, reddedilen: {}, gorulen: {}, bekle: {}, danisman: 0, el: [], bayrak: {},
     kuyruk: [], ekran: null, gunluk: [], gecmis: [], karne: { protokol: 0, bozulan: 0, iktidarAy: 0, basbakanAy: 0, guvenoyu: 0 },
-    secim: 0, ozet: null,
+    secim: 0, ozet: null, akis: akisKur(tohum),
   };
   for (const p of SIRA) if (p !== parti) S.iliski[p] = ILISKILER[cift(parti, p)] ?? 50;
   S.arasi = { ...ILISKILER };
@@ -484,7 +491,7 @@ export const gorevBende = S => S.gorev?.parti === S.parti;
 export function gorevIade(S) { if (!gorevBende(S)) return false; gorevDevret(S); siradaki(S); return true; }
 // Eski kayıtları yeni kurallara taşır
 export function kayitUyarla(S) {
-  S.ada ??= null; S.yerel ??= null;
+  S.ada ??= null; S.yerel ??= null; S.akis ??= { atla: [], gec: [] };
   S.kaynak = Math.min(12, S.kaynak); S.arasi = { ...ILISKILER, ...S.arasi };
   S.kapali ??= Object.fromEntries(KURULACAK.map(p => [p, 1])); S.kopus ??= {};
   baskiKur(S);
@@ -703,7 +710,7 @@ export function ayBitir(S) {
 }
 function olaylariTopla(S) {
   const q = [];
-  const uygun = OLAYLAR.filter(o => !S.gorulen[o.id] && o.ay !== undefined && S.ay >= o.ay && S.ay <= o.ay + (o.pencere ?? 1) && (!o.kosul || o.kosul(S))).sort((a, b) => a.ay + (a.pencere ?? 1) - b.ay - (b.pencere ?? 1)); // süresi dolacak olan önce
+  const uygun = OLAYLAR.filter(o => !S.gorulen[o.id] && o.ay !== undefined && !S.akis.atla.includes(o.id) && S.ay >= o.ay + (o.pencere !== 0 && S.akis.gec.includes(o.id) ? 1 : 0) && S.ay <= o.ay + (o.pencere ?? 1) && (!o.kosul || o.kosul(S))).sort((a, b) => a.ay + (a.pencere ?? 1) - b.ay - (b.pencere ?? 1)); // süresi dolacak olan önce
   q.push(...uygun.slice(0, S.ay === SON_AY - 1 ? 3 : 2).map(o => o.id)); // seçim öncesi son ay yoğundur
   if (tarih(S.ay).ay === 1 && hukumetVar(S)) q.push('butce');
   // siyasi zorunlu gelişmeler
@@ -736,7 +743,8 @@ function olaylariTopla(S) {
   // boş kalan aylara genel olay
   if (q.length < 2) {
     const g = OLAYLAR.filter(o => o.genel && !(S.bekle['o_' + o.id]) && (!o.kosul || o.kosul(S)));
-    if (g.length && rast(S) < .9) { const o = sec(S, g); S.bekle['o_' + o.id] = o.tekrar || 14; q.push(o.id); }
+    const yeni = g.filter(o => S.gorulen[o.id] === undefined); // önce bu oyunda görülmeyenler
+    if (g.length && rast(S) < .9) { const o = sec(S, yeni.length && rast(S) < .7 ? yeni : g); S.bekle['o_' + o.id] = o.tekrar || 14; q.push(o.id); }
   }
   return q;
 }

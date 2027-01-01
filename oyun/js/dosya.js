@@ -1,16 +1,16 @@
 // Kayıt dosyası. Dışarıdan gelen dosya güvenilmezdir: boyutu, yapısı ve alan türleri denetlenir; DOM bilmez.
-import * as M from './motor.js?v=a8bdc1f5cd';
-import { SIRA, OYNANIR } from './partiler.js?v=a8bdc1f5cd';
-import { OLAY } from './olaylar.js?v=a8bdc1f5cd';
-import { KART } from './kartlar.js?v=a8bdc1f5cd';
-import { SONLAR } from './metinler.js?v=a8bdc1f5cd';
-import { adaUygun } from './kibris.js?v=a8bdc1f5cd';
-import { yerelUygun } from './yerel.js?v=a8bdc1f5cd';
+import * as M from './motor.js?v=50552fa4ba';
+import { SIRA, OYNANIR } from './partiler.js?v=50552fa4ba';
+import { OLAY } from './olaylar.js?v=50552fa4ba';
+import { KART } from './kartlar.js?v=50552fa4ba';
+import { SONLAR } from './metinler.js?v=50552fa4ba';
+import { adaUygun } from './kibris.js?v=50552fa4ba';
+import { yerelUygun } from './yerel.js?v=50552fa4ba';
 
 export const DOSYA_SINIRI = 300_000; // uzun bir oyunun kaydı 30 bin karakter kadardır
 const EKRANLAR = ['olay', 'sonuc', 'kart', 'masa', 'danisman', 'kurma', 'konferans', 'yerel', 'yerelSonuc', 'yasalar', 'oylama', 'oylamaSonuc', 'secim', 'son'];
 const METIN = ['metin', 'aciklama', 'haber', 'neden', 'durum', 'baslik']; // tırnak yalnızca düz yazıda olabilir
-const SONRADAN = ['kapali', 'kopus', 'arasi', 'basarisiz', 'erkenRet', 'askida', 'ozet', 'secim', 'ada', 'yerel']; // eski kayıtlarda bulunmayabilir
+const SONRADAN = ['kapali', 'kopus', 'arasi', 'basarisiz', 'erkenRet', 'askida', 'ozet', 'secim', 'ada', 'yerel', 'akis']; // eski kayıtlarda bulunmayabilir
 const BOZUK = 'Dosya bozuk ya da bu oyunun kaydı değil.';
 
 const nesne = x => !!x && typeof x === 'object' && !Array.isArray(x);
