@@ -1,6 +1,6 @@
 // Ay sonu özeti: "Ayı bitir" ile değişen büyük göstergeler ve kısa nedenleri. motor.js çağırır; DOM bilmez.
-import { huzursuzNedenleri } from './baski.js?v=02a05fd678';
-import { oyOrani, partiBirligi, iktidarda, hukumetVar } from './motor.js?v=02a05fd678';
+import { huzursuzNedenleri } from './baski.js?v=e8bda22774';
+import { oyOrani, partiBirligi, iktidarda, hukumetVar } from './motor.js?v=e8bda22774';
 
 // Bu büyüklüğün altındaki oynama özete yazılmaz
 const ESIK = { oy: .3, enf: .4, dov: 30, ger: 1.5, ord: 1.5, birlik: 1.5, huz: 3, vekil: 1 };

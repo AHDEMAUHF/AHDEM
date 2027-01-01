@@ -1,12 +1,12 @@
 // Oyun kuralları. Arayüzden tamamen bağımsızdır; Node ile test edilir.
-import { suruyor as adaSuruyor } from './kibris.js?v=02a05fd678';
-import { PARTILER, SIRA, HIZIPLER, AI_BLOKLARI, OYNANIR, KESIMLER, YAKINLIK, BAKANLIKLAR, ISTEK, ILISKILER, DANISMANLAR, KURULACAK } from './partiler.js?v=02a05fd678';
-import { YASALAR, YASA } from './yasalar.js?v=02a05fd678';
-import { OLAYLAR, OLAY } from './olaylar.js?v=02a05fd678';
-import { KARTLAR, KART } from './kartlar.js?v=02a05fd678';
-import { ozetOncesi, ozetYaz } from './ozet.js?v=02a05fd678';
-import { hedefSonuclari } from './hedefler.js?v=02a05fd678';
-import { baskiKur, baskiIslet, baskiOlaylari, grupDelta, grupUygula } from './baski.js?v=02a05fd678';
+import { suruyor as adaSuruyor } from './kibris.js?v=e8bda22774';
+import { PARTILER, SIRA, HIZIPLER, AI_BLOKLARI, OYNANIR, KESIMLER, YAKINLIK, BAKANLIKLAR, ISTEK, ILISKILER, DANISMANLAR, KURULACAK } from './partiler.js?v=e8bda22774';
+import { YASALAR, YASA } from './yasalar.js?v=e8bda22774';
+import { OLAYLAR, OLAY } from './olaylar.js?v=e8bda22774';
+import { KARTLAR, KART } from './kartlar.js?v=e8bda22774';
+import { ozetOncesi, ozetYaz } from './ozet.js?v=e8bda22774';
+import { hedefSonuclari } from './hedefler.js?v=e8bda22774';
+import { baskiKur, baskiIslet, baskiOlaylari, grupDelta, grupUygula } from './baski.js?v=e8bda22774';
 
 export const SURUM = 1;
 export const SON_AY = 44; // 0 = Ekim 1973, 44 = Haziran 1977
