@@ -1,21 +1,21 @@
 // Arayüz: motorun durumunu çizer, tıklamaları motora iletir.
-import * as M from './motor.js?v=e8bda22774';
-import { huzursuzNedenleri, kanatBagi, grupDurumu, kesimDurumu } from './baski.js?v=e8bda22774';
-import { PARTILER, SIRA, OYNANIR, KESIMLER, GRUPLAR, BAKANLIKLAR, ISTEK } from './partiler.js?v=e8bda22774';
-import { YASALAR, YASA } from './yasalar.js?v=e8bda22774';
-import { OLAY } from './olaylar.js?v=e8bda22774';
-import { OLAY_FOTO } from './olayfoto.js?v=e8bda22774';
-import { KART } from './kartlar.js?v=e8bda22774';
-import { simge } from './simgeler.js?v=e8bda22774';
-import * as K from './kibris.js?v=e8bda22774';
-import * as Y from './yerel.js?v=e8bda22774';
-import { adaHaritasi } from './harita.js?v=e8bda22774';
-import { muzikBaslat, sesDugmesi } from './ses.js?v=e8bda22774';
-import { hedefSonuclari } from './hedefler.js?v=e8bda22774';
-import { IPUCLARI, rehberDurumu, adim } from './rehber.js?v=e8bda22774';
-import { FOTO, FOTO_ALBUM, FOTO_KAYNAK, SONLAR, KITAPLIK, NASIL, HEDEF_SONU } from './metinler.js?v=e8bda22774';
-import { skorOku, skorKaydet } from './skorlar.js?v=e8bda22774';
-import { dosyaOku, dosyaAdi, DOSYA_SINIRI } from './dosya.js?v=e8bda22774';
+import * as M from './motor.js?v=f3ca2b3f39';
+import { huzursuzNedenleri, kanatBagi, grupDurumu, kesimDurumu } from './baski.js?v=f3ca2b3f39';
+import { PARTILER, SIRA, OYNANIR, KESIMLER, GRUPLAR, BAKANLIKLAR, ISTEK } from './partiler.js?v=f3ca2b3f39';
+import { YASALAR, YASA } from './yasalar.js?v=f3ca2b3f39';
+import { OLAY } from './olaylar.js?v=f3ca2b3f39';
+import { OLAY_FOTO } from './olayfoto.js?v=f3ca2b3f39';
+import { KART } from './kartlar.js?v=f3ca2b3f39';
+import { simge } from './simgeler.js?v=f3ca2b3f39';
+import * as K from './kibris.js?v=f3ca2b3f39';
+import * as Y from './yerel.js?v=f3ca2b3f39';
+import { adaHaritasi } from './harita.js?v=f3ca2b3f39';
+import { muzikBaslat, sesDugmesi } from './ses.js?v=f3ca2b3f39';
+import { hedefSonuclari } from './hedefler.js?v=f3ca2b3f39';
+import { IPUCLARI, rehberDurumu, adim } from './rehber.js?v=f3ca2b3f39';
+import { FOTO, FOTO_ALBUM, FOTO_KAYNAK, SONLAR, KITAPLIK, NASIL, HEDEF_SONU } from './metinler.js?v=f3ca2b3f39';
+import { skorOku, skorKaydet } from './skorlar.js?v=f3ca2b3f39';
+import { dosyaOku, dosyaAdi, DOSYA_SINIRI } from './dosya.js?v=f3ca2b3f39';
 
 const KAYIT = 'ahdem-guvenoyu-yuva-', ESKI = 'ahdem-guvenoyu-1', YUVALAR = Array.from({ length: 12 }, (_, i) => i + 1);
 const $ = (s, k = document) => k.querySelector(s);
