@@ -1,5 +1,5 @@
 // Partiye özel dönem hedefleri. Hepsi oyun durumundan ölçülür; motor.js ve arayüz okur, DOM bilmez.
-import { oyOrani } from './motor.js?v=29a3f3e69d';
+import { oyOrani } from './motor.js?v=c0296f12da';
 
 const oran = x => x.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 // Sayılabilen bir değerin eşiğe ulaşması

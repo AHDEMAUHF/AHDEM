@@ -1,8 +1,8 @@
 // 9 Aralık 1973 yerel seçimi: hazırlık, kampanya, sonuç. DOM bilmez.
 // Kazananların başlangıç dengesi 1973'ün gerçek sonucuna uyar; şehirlerdeki oy oranları oyun için tahminîdir.
 // S.yerel = { yontem, soylem, ittifak, hafta: { şehir: 0-3 }, ek, sonuc: { sehir: { id: { kazanan, oy } }, meclis, fark, etki } | null }
-import { gurultu, oyOrani } from './motor.js?v=29a3f3e69d';
-import { PARTILER } from './partiler.js?v=29a3f3e69d';
+import { gurultu, oyOrani } from './motor.js?v=c0296f12da';
+import { PARTILER } from './partiler.js?v=c0296f12da';
 
 const o = (CHP, AP, DP, MSP, CGP, MHP, BGS) => ({ CHP, AP, DP, MSP, CGP, MHP, BGS });
 export const SEHIRLER = [
@@ -25,7 +25,7 @@ export const SOYLEMLER = {
   durust: { ad: 'Dürüst belediye', aciklama: 'Memur ve kırgın seçmen arar' },
   maneviyat: { ad: 'Maneviyat ve mahalle', aciklama: 'Anadolu\'da güçlü, kıyıda zayıf' },
 };
-const UYUM = { CHP: { maneviyat: -2 }, AP: {}, MSP: { maneviyat: 1 } };
+export const UYUM = { CHP: { maneviyat: -2 }, AP: {}, MSP: { maneviyat: 1 }, DP: { durust: 1, ekmek: -1 }, CGP: { durust: 1, maneviyat: -2 }, MHP: { maneviyat: 1, hizmet: -1 } }; // partinin ağzına yakışan ve yakışmayan söylem
 export const YONTEMLER = { onsecim: { ad: 'Önseçim', hepsi: .6, buyuk: 0 }, merkez: { ad: 'Genel merkez listesi', hepsi: 0, buyuk: 2 }, isim: { ad: 'Tanınmış adaylar', hepsi: 1.1, buyuk: .5 } };
 const HAFTA_PUANI = [0, 1.9, 3.2, 4];
 export const EK_SINIR = 2, SEHIR_SINIRI = 3;

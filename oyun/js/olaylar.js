@@ -1,12 +1,13 @@
 // Olaylar. ay: ilk çıkabileceği ay (0 = Ekim 1973), pencere: kaç ay bekleyebileceği.
 // ek: motorun dışında, yap içinde olan etkinin ekranda görünen karşılığı [ad, miktar, tür]. not: sonucu sayıya dökülemeyen seçenek için tek cümle. gelis: iktidardayken olayın kendi getirdiği etki.
 // iktidar / muhalefet: oyuncunun konumuna göre seçenekler. gidis: oyuncu muhalefetteyken kendiliğinden olan etki.
-import { PARTILER, BAKANLIKLAR } from './partiler.js?v=29a3f3e69d';
-import { YASA } from './yasalar.js?v=29a3f3e69d';
-import { kanatDerdi, ayril, altSinir } from './baski.js?v=29a3f3e69d';
-import { iktidarda, basbakanMi, ortaklar, hukumetVar, iktidarSandalye, tarih, oyuncuHizipleri, partiTepkisi, ERKEN_SON } from './motor.js?v=29a3f3e69d';
-import { DUZENLER, TUR_SINIRI, EN_COK, adaKur, konferansAc, karsiKabul, harekatYap, kaos, pay, savasAyi, gecHarekat, hatlar, ilerlenebilir } from './kibris.js?v=29a3f3e69d';
-import { yerelKur, yerelAc, sandikAc, sizinki } from './yerel.js?v=29a3f3e69d';
+import { PARTILER, BAKANLIKLAR } from './partiler.js?v=c0296f12da';
+import { YASA } from './yasalar.js?v=c0296f12da';
+import { kanatDerdi, ayril, altSinir } from './baski.js?v=c0296f12da';
+import { iktidarda, basbakanMi, ortaklar, hukumetVar, iktidarSandalye, tarih, oyuncuHizipleri, partiTepkisi, ERKEN_SON } from './motor.js?v=c0296f12da';
+import { DUZENLER, TUR_SINIRI, EN_COK, adaKur, konferansAc, karsiKabul, harekatYap, kaos, pay, savasAyi, gecHarekat, hatlar, ilerlenebilir } from './kibris.js?v=c0296f12da';
+import { KOSK, PARTI_OLAYLARI } from './partiye.js?v=c0296f12da';
+import { yerelKur, yerelAc, sandikAc, sizinki } from './yerel.js?v=c0296f12da';
 const kisa = p => PARTILER[p].kisa;
 function kanatKop(S, A, pay) {
   const b = S.bloklar.find(x => x.id === S.bayrak.kanat); if (!b) return;
@@ -27,7 +28,7 @@ function soz(d, k) {
 export const OLAYLAR = [
 /* ---- 1973 ---- */
 { id: 'secim_sonucu', simge: 'sandik', ust: 'KİMSE TEK BAŞINA YETMİYOR', ad: 'Sandıktan koalisyon çıktı',
-  metin: S => `14 Ekim gecesi sayım bitti: CHP 185, AP 149, MSP 48, DP 45, CGP 13, MHP 3, TBP 1, bağımsızlar 6. Hükûmet için güvenoyunda kabullerin retleri geçmesi gerekiyor ve bütün gözler ${{ CHP: 'birinci partinin genel merkezinde', AP: 'eski iktidar partisinin vereceği kararda', MSP: 'anahtar partinin kapısında' }[S.parti]}. Naim Talu hükûmeti yeni kabine kurulana kadar vekâleten görevde.`,
+  metin: S => `14 Ekim gecesi sayım bitti: CHP 185, AP 149, MSP 48, DP 45, CGP 13, MHP 3, TBP 1, bağımsızlar 6. Hükûmet için güvenoyunda kabullerin retleri geçmesi gerekiyor ve bütün gözler ${KOSK[S.parti]}. Naim Talu hükûmeti yeni kabine kurulana kadar vekâleten görevde.`,
   secenek: [
     { ad: 'Halka teşekkür mitingi düzenle', etki: { oy: { koylu: .8, isci: .8 }, mer: 2 }, sonuc: 'Meydan doldu. Kürsüden inerken aklınızda tek soru vardı: kiminle?' },
     { ad: 'Hemen Meclis kulisine in', etki: { kay: 2 }, sonuc: 'Kulislerde çay bardakları boşaldı, defterinize yeni isimler yazıldı.' },
@@ -1059,5 +1060,6 @@ export const OLAYLAR = [
 { id: 'genel_secim', simge: 'sandik', ust: 'MİLLET KARAR VERİYOR', ad: '5 Haziran 1977: Genel seçim',
   metin: 'Son mitingler bitti, meydanlar süpürüldü. Milyonlarca seçmen sabahın erken saatinden itibaren sandık başında. Dört yılın hesabı bugün görülüyor.',
   secenek: [{ ad: 'Sandıkları aç', etki: {}, sonuc: '', yap: (S, A) => A.secimYap(S) }] },
+...PARTI_OLAYLARI,
 ];
 export const OLAY = Object.fromEntries(OLAYLAR.map(o => [o.id, o]));
